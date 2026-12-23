@@ -1,0 +1,96 @@
+# Space Agent
+
+Space Agent is a small code agent for Windows. It reads two architecture documents and writes a complete software project from them, using the DeepSeek V4 Pro model through the official API.
+
+In this repository, the documents describe **Space Fractions**, a game that helps sixth-grade students practise fractions. The agent writes the game's source code, `requirements.txt`, README and tests.
+
+## Use the app
+
+You need Windows, an internet connection and a DeepSeek API key with some balance. You do not need Python to run `SpaceAgent.exe`.
+
+1. Open the `dist` folder and double-click `SpaceAgent.exe`.
+2. Paste your DeepSeek API key. The key is hidden on the screen and is not saved to a file.
+3. Choose `Architecture_Documentation.md`.
+4. Choose `Architecture_View.md`.
+5. Choose an empty output folder.
+6. Click **Run agent** and wait until the message box says `Finished`.
+
+The new project is now in your output folder.
+
+## How it works
+
+```text
+Two .md files -> JSON -> DeepSeek V4 Pro <-> tools (write_file, read_file) -> game project
+```
+
+1. **Prepare the input.** `load_docs.py` turns the documentation into JSON sections and the PlantUML views into JSON diagrams.
+2. **Ask the model.** The agent sends the JSON, its instructions and a list of two tools to DeepSeek V4 Pro.
+3. **Run the tools.** The model does not touch the computer itself. It asks for `write_file` or `read_file`, and the agent runs the tool and sends back the result.
+4. **Repeat.** This loop continues until the model stops asking for tools.
+
+### Safety limits
+
+- The tools can only read and write inside the chosen output folder.
+- The agent stops when its estimated cost goes above $0.80.
+- The agent stops after 40 turns.
+
+### Files
+
+| File | Purpose |
+| --- | --- |
+| `gui.py` | The window. The agent runs in a background thread, so the window does not freeze. |
+| `agent.py` | The instructions, the agent loop and the cost counter |
+| `tools.py` | The two tools and the output folder check |
+| `load_docs.py` | Converts the two input documents to JSON |
+| `input/` | The two input documents and their JSON versions |
+| `output3/` | A game made by the agent |
+
+## Run the generated game
+
+The game needs Python 3.10 or newer. It uses Tkinter, which is included with standard Python on Windows.
+
+```powershell
+cd output3
+python main.py
+```
+
+To run its tests:
+
+```powershell
+cd output3
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+## Result of a real run
+
+The game in `output3/` was made by `SpaceAgent.exe` in one run:
+
+| Measure | Result |
+| --- | --- |
+| Turns | 3 |
+| Estimated cost | $0.0538 |
+| Tests | 9 passed |
+
+The model can write different code each time, so another run may give a different project and a different cost.
+
+## Design decision: desktop app, not web app
+
+The architecture documents describe a web system with microservices. The required result for this task is a desktop app, so the agent is told to build the game with Tkinter. The game keeps the main flow from the documents: an introduction, fraction questions, and an ending with a score and feedback. It does not include the servers, databases or user accounts.
+
+## Run or build from source
+
+Python 3.12 was used for development.
+
+```powershell
+python -m pip install openai pyinstaller
+python gui.py
+```
+
+To build the `.exe`:
+
+```powershell
+pyinstaller --onefile --windowed --name SpaceAgent gui.py
+```
+
+The new file is `dist/SpaceAgent.exe`.

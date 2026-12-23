@@ -1,0 +1,15 @@
+# Python environment and cache
+.venv/
+__pycache__/
+.pytest_cache/
+
+# PyInstaller working files (dist/SpaceAgent.exe is kept)
+build/
+
+# Practice file and older test runs
+hello.py
+output/
+output2/
+
+# Secrets
+.env
