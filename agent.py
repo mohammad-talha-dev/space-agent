@@ -14,7 +14,12 @@ Build the Space Fractions game described in the documents as a Python desktop ap
 with a window, using Tkinter. It must NOT be a web app.
 Put the quiz logic in its own file with no Tkinter code, so it can be tested.
 For Tkinter Radiobuttons, start the variable with a value that is not a choice (like "none"), so no option looks selected at the start.
-Create: the source code, requirements.txt, README.md, and pytest tests in a tests folder.
+Start with a short animated intro (about 8 seconds) drawn on a Tkinter Canvas, such as a rocket flying past stars, with a Skip button.
+After the intro, show a main menu with Start Game, Help and Quit.
+End with a screen that shows the score and feedback, with Play Again and Main Menu buttons.
+After each answer, stay on the same question and show if it was right and what the correct answer is. Go to the next question only when the player clicks Next.
+Shuffle the answer options, so the correct answer is not always in the same position. Make the window at least 800x700 so every button is visible.
+Create: the source code, requirements.txt, README.md, pytest tests in a tests folder, and a pytest.ini with "pythonpath = ." so the pytest command works.
 Keep the code simple and the files small.
 When every file is written, reply with a short summary and call no tool."""
 

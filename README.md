@@ -43,40 +43,44 @@ Two .md files -> JSON -> DeepSeek V4 Pro <-> tools (write_file, read_file) -> ga
 | `tools.py` | The two tools and the output folder check |
 | `load_docs.py` | Converts the two input documents to JSON |
 | `input/` | The two input documents and their JSON versions |
-| `output3/` | A game made by the agent |
+| `fractions_game/` | A game made by the agent |
 
 ## Run the generated game
 
 The game needs Python 3.10 or newer. It uses Tkinter, which is included with standard Python on Windows.
 
+Double-click `main.py` in the `fractions_game` folder, or run:
+
 ```powershell
-cd output3
+cd fractions_game
 python main.py
 ```
+
+The game has an animated intro, a main menu with help, eight fraction questions with mixed answer order, and a final score with feedback.
 
 To run its tests:
 
 ```powershell
-cd output3
+cd fractions_game
 python -m pip install -r requirements.txt
-python -m pytest
+pytest
 ```
 
 ## Result of a real run
 
-The game in `output3/` was made by `SpaceAgent.exe` in one run:
+The game in `fractions_game/` was made by `SpaceAgent.exe` in one run:
 
 | Measure | Result |
 | --- | --- |
-| Turns | 3 |
-| Estimated cost | $0.0538 |
-| Tests | 9 passed |
+| Turns | 2 |
+| Estimated cost | $0.0678 |
+| Tests | 11 passed |
 
 The model can write different code each time, so another run may give a different project and a different cost.
 
 ## Design decision: desktop app, not web app
 
-The architecture documents describe a web system with microservices. The required result for this task is a desktop app, so the agent is told to build the game with Tkinter. The game keeps the main flow from the documents: an introduction, fraction questions, and an ending with a score and feedback. It does not include the servers, databases or user accounts.
+The architecture documents describe a web system with microservices. The required result for this task is a desktop app, so the agent is told to build the game with Tkinter. The game keeps the main flow from the documents: an animated introduction, a main menu, fraction questions, and an ending with a score and feedback. It does not include the servers, databases or user accounts.
 
 ## Run or build from source
 
