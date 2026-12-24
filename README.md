@@ -4,6 +4,10 @@ Space Agent is a small code agent for Windows. It reads two architecture documen
 
 In this repository, the documents describe **Space Fractions**, a game that helps sixth-grade students practise fractions. The agent writes the game's source code, `requirements.txt`, README and tests.
 
+## Where is the coding agent?
+
+The coding agent is written in Python. Its main code is `agent.py`, with its tools in `tools.py`, its window in `gui.py` and its input reader in `load_docs.py`. `dist/SpaceAgent.exe` is the same agent as a Windows app. The folders `fractions_game/` and `video_game2/` contain games that the agent generated.
+
 ## Use the app
 
 You need Windows, an internet connection and a DeepSeek API key with some balance. You do not need Python to run `SpaceAgent.exe`.
