@@ -44,10 +44,11 @@ Two .md files -> JSON -> DeepSeek V4 Pro <-> tools (write_file, read_file) -> ga
 | `load_docs.py` | Converts the two input documents to JSON |
 | `input/` | The two input documents and their JSON versions |
 | `fractions_game/` | A game made by the agent |
+| `video_game2/` | The game made by the agent in the demo video |
 
-## Run the generated game
+## Run the generated games
 
-The game needs Python 3.10 or newer. It uses Tkinter, which is included with standard Python on Windows.
+The games need Python 3.10 or newer. They use Tkinter, which is included with standard Python on Windows.
 
 Double-click `main.py` in the `fractions_game` folder, or run:
 
@@ -66,15 +67,17 @@ python -m pip install -r requirements.txt
 pytest
 ```
 
-## Result of a real run
+The same commands work for `video_game2`. Change the folder name in the first line.
 
-The game in `fractions_game/` was made by `SpaceAgent.exe` in one run:
+## Results of real runs
 
-| Measure | Result |
-| --- | --- |
-| Turns | 2 |
-| Estimated cost | $0.0678 |
-| Tests | 11 passed |
+`SpaceAgent.exe` made each game in one run:
+
+| Measure | `fractions_game/` | `video_game2/` (demo video) |
+| --- | --- | --- |
+| Turns | 2 | 2 |
+| Estimated cost | $0.0678 | $0.0666 |
+| Tests | 11 passed | 7 passed |
 
 The model can write different code each time, so another run may give a different project and a different cost.
 

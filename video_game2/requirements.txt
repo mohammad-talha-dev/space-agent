@@ -1,0 +1,3 @@
+# Runtime: Python standard library only (tkinter is built in).
+# Testing:
+pytest>=7.0
